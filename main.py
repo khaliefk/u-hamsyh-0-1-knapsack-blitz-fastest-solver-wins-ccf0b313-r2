@@ -435,11 +435,12 @@ def main():
         else:
             out.append(str(solve_case(uws, uvs, W)))
     out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
-    with open(output_dir + "/" + out_name, "wb") as f:
+    out_path = output_dir + "/" + out_name
+    with open(out_path, "wb") as f:
         f.write(("\n".join(out) + "\n").encode())
     # A restrictive umask would leave the answer owner-only; the grader
     # reads it as another user, so make it world-readable explicitly.
-    chmod(output_dir + "/" + out_name, 0o644)
+    chmod(out_path, 0o644)
 
 
 main()

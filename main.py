@@ -15,7 +15,7 @@ divide-and-conquer optimization over the convex prefix weights.
 
 from bisect import bisect_right
 from itertools import accumulate
-from os import environ, listdir
+from os import chmod, environ, listdir
 
 _cap_consts = {}
 
@@ -437,6 +437,9 @@ def main():
     out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
     with open(output_dir + "/" + out_name, "wb") as f:
         f.write(("\n".join(out) + "\n").encode())
+    # A restrictive umask would leave the answer owner-only; the grader
+    # reads it as another user, so make it world-readable explicitly.
+    chmod(output_dir + "/" + out_name, 0o644)
 
 
 main()
